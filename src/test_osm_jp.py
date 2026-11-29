@@ -1,9 +1,4 @@
 import requests
-import json
-import urllib3
-
-# Disable SSL warnings for the Japanese endpoint which has a mismatching cert
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 url = "https://overpass.osm.jp/interpreter"
 query = """
@@ -15,9 +10,9 @@ query = """
 out center;
 """
 
-print(f"Testing {url} with verify=False...")
+print(f"Testing {url} with TLS certificate verification...")
 try:
-    response = requests.get(url, params={'data': query}, verify=False, timeout=60)
+    response = requests.get(url, params={'data': query}, verify=True, timeout=60)
     print(f"Status: {response.status_code}")
     if response.status_code == 200:
         data = response.json()
